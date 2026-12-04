@@ -1,0 +1,4 @@
+<%@ page contentType="text/html;charset=UTF-8" isErrorPage="true" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CookManager - Thông báo</title><link rel="stylesheet" href="${pageContext.request.contextPath}/assets/app.css"></head>
+<body><main class="workspace"><section class="panel"><h1>Không thể hoàn tất yêu cầu</h1><p>Mã lỗi: <c:out value="${requestScope['jakarta.servlet.error.status_code']}"/></p><p><c:out value="${requestScope['jakarta.servlet.error.message']}" default="Hãy kiểm tra đường dẫn hoặc thử lại sau."/></p><a class="button" href="${pageContext.request.contextPath}/homepage">Về trang chủ</a> <a href="${pageContext.request.contextPath}/login">Đăng nhập</a></section></main></body></html>

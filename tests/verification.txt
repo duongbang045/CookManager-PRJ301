@@ -1,0 +1,11 @@
+ĐÃ KIỂM TRA TRÊN BẢN ĐANG CHẠY
+- Clean build: thành công.
+- 9 nhóm kiểm thử HTTP/SQL: PASS (tests/latest-results.txt).
+- SQL đầy đủ: tạo database trống và chạy lần hai đều thành công.
+- Database thử nghiệm: 6 tài khoản, 13 bài, 0 mật khẩu văn bản, 0 bài thiếu dữ liệu, khóa ngoại hợp lệ.
+- Database đang chạy: 10 bài công khai + 1 chờ duyệt + 1 từ chối + 1 tạm ẩn; 0 tài khoản QA tạm.
+- Mất kết nối database trong context thử riêng: HTTP 503 với trang lỗi thân thiện, không lộ stack trace/mật khẩu.
+- Trang chủ, tìm kiếm, hướng dẫn, danh sách và chi tiết: HTTP 200; không có form lồng nhau.
+- Giao diện tìm món đã xem ở độ rộng 375 px; không tràn ngang.
+- Backup SQL Server: COPY_ONLY/CHECKSUM; RESTORE VERIFYONLY thành công.
+- Dữ liệu tạm và context lỗi thử nghiệm đã dọn.

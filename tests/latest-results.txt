@@ -1,0 +1,14 @@
+test_01_public_pages_and_admin_permissions (__main__.AppTests.test_01_public_pages_and_admin_permissions) ... ok
+test_02_csrf_and_password_storage (__main__.AppTests.test_02_csrf_and_password_storage) ... ok
+test_03_ownership_and_invalid_input (__main__.AppTests.test_03_ownership_and_invalid_input) ... ok
+test_04_publication_upload_and_moderation (__main__.AppTests.test_04_publication_upload_and_moderation) ... ok
+test_05_ratings_favorites_reports (__main__.AppTests.test_05_ratings_favorites_reports) ... ok
+test_06_categories_and_admin_self_protection (__main__.AppTests.test_06_categories_and_admin_self_protection) ... ok
+test_07_profile_and_password_change (__main__.AppTests.test_07_profile_and_password_change) ... ok
+test_08_search_and_locked_account (__main__.AppTests.test_08_search_and_locked_account) ... ok
+test_09_session_lock_and_logout (__main__.AppTests.test_09_session_lock_and_logout) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 220.862s
+
+OK

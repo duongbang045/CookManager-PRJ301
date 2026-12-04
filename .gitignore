@@ -1,0 +1,16 @@
+/build/
+/dist/
+/nbproject/private/
+/web/WEB-INF/ConnectDB.properties
+*.backup
+*.bak
+__pycache__/
+/database/sqlserver-settings-before.json
+
+*.class
+*.war
+*.zip
+*.log
+.env
+.env.*
+!.env.example
