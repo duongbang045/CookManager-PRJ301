@@ -17,10 +17,14 @@ public class ManagementController extends HttpServlet {
         AppDAO db=new AppDAO();
         String q=req.getParameter("q");q=q==null?"":q.trim();if(q.length()>200)q=q.substring(0,200);
         String status=req.getParameter("status");status=status==null?"":status;
+        if(!Set.of("", "PENDING", "APPROVED", "REJECTED", "HIDDEN").contains(status))status="";
         int page=1;try{page=Math.max(1,Integer.parseInt(req.getParameter("page")));}catch(Exception ignored){}
         String where=" WHERE (?='' OR r.title LIKE ? OR a.username LIKE ?) AND (?='' OR r.moderationStatus=?)";
         int total=((Number)db.scalar("SELECT COUNT(*) FROM Recipes r JOIN Accounts a ON a.accountId=r.accountId"+where,q,"%"+q+"%","%"+q+"%",status,status)).intValue();
         page=Math.min(page,Math.max(1,(total+11)/12));
+        req.setAttribute("postTotal",total);
+        req.setAttribute("postStart",total==0?0:(page-1)*12+1);
+        req.setAttribute("postEnd",Math.min(page*12,total));
         req.setAttribute("posts",db.query("SELECT r.*,a.username,c.categoryName FROM Recipes r JOIN Accounts a ON a.accountId=r.accountId JOIN Categories c ON c.categoryId=r.categoryId"+where+" ORDER BY r.createdAt DESC,r.recipeId DESC OFFSET ? ROWS FETCH NEXT 12 ROWS ONLY",q,"%"+q+"%","%"+q+"%",status,status,(page-1)*12));
         req.setAttribute("page",page);req.setAttribute("pages",Math.max(1,(total+11)/12));req.setAttribute("q",q);req.setAttribute("status",status);
         req.setAttribute("stats",db.query("SELECT (SELECT COUNT(*) FROM Accounts) accounts,(SELECT COUNT(*) FROM Recipes) recipes,(SELECT COUNT(*) FROM Recipes WHERE moderationStatus='PENDING') pending,(SELECT COUNT(*) FROM Reports WHERE status='OPEN') reports").get(0));
